@@ -1,0 +1,14 @@
+[Unit]
+Description=Gunicorn instance to serve commute-calc (Flask)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/commute-calc
+Environment="PATH=/var/www/commute-calc/.venv/bin"
+ExecStart=/var/www/commute-calc/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8002 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
