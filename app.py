@@ -167,9 +167,10 @@ def index():
     year = request.args.get('year', now.year, type=int)
     month = request.args.get('month', now.month, type=int)
     
-    # カレンダー計算
-    cal = calendar.monthcalendar(year, month)
-    first_weekday = cal[0].index(next(d for d in cal[0] if d != 0))
+    # カレンダー計算（日曜始まり）
+    cal = calendar.Calendar(firstweekday=calendar.SUNDAY)
+    weeks = cal.monthdayscalendar(year, month)
+    first_weekday = weeks[0].index(next(d for d in weeks[0] if d != 0))
     days = [d for d in range(1, calendar.monthrange(year, month)[1] + 1)]
     month_name = calendar.month_name[month]
 
