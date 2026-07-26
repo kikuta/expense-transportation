@@ -68,7 +68,7 @@ HTML_TEMPLATE = """
             <div class="input-group">
                 <label>年</label>
                 <select name="year" onchange="this.form.submit()">
-                    {% for y in range(2024, 2028) %}
+                    {% for y in range(2024, 2038) %}
                     <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}年</option>
                     {% endfor %}
                 </select>
