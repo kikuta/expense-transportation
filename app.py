@@ -46,16 +46,39 @@ HTML_TEMPLATE = """
             background: #e9ecef; 
             border-radius: 8px; 
         }
-        #output-text { 
-            width: 100%; 
-            height: 100px; 
-            margin-top: 10px; 
-            padding: 10px; 
+        .output-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 10px;
+        }
+        #output-text {
+            flex: 1;
+            width: 100%;
+            height: 100px;
+            padding: 10px;
             box-sizing: border-box;
             font-family: monospace;
             border: 1px solid #ddd;
         }
+        #copy-btn {
+            flex-shrink: 0;
+            padding: 8px 14px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        #copy-btn:hover { background: #0069d9; }
         .total-display { font-size: 1.5em; font-weight: bold; color: #007bff; }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85em;
+            color: #999;
+        }
     </style>
 </head>
 <body>
@@ -119,11 +142,27 @@ HTML_TEMPLATE = """
         <div>合計金額: <span class="total-display">¥<span id="total-display">0</span></span></div>
         <hr>
         <label>コピペ用出力:</label>
-        <textarea id="output-text" readonly></textarea>
+        <div class="output-row">
+            <textarea id="output-text" readonly></textarea>
+            <button id="copy-btn" type="button" onclick="copyOutput()">クリップボードにコピー</button>
+        </div>
     </div>
 </div>
 
+<footer>&copy; kilabo.jp</footer>
+
 <script>
+function copyOutput() {
+    const output = document.getElementById('output-text');
+    if (!output.value) return;
+    navigator.clipboard.writeText(output.value).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const original = btn.innerText;
+        btn.innerText = 'コピーしました！';
+        setTimeout(() => { btn.innerText = original; }, 1500);
+    });
+}
+
 function updateResult() {
     const start = document.getElementById('start_station').value;
     const end = document.getElementById('end_station').value;
